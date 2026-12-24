@@ -151,5 +151,18 @@
         "offer": null
       }
     ]
+  },
+  "vouchers": {
+    "ALL100": {
+      "source": null,
+      "threshold_paise": 100000,
+      "fixed_paise": 10000
+    },
+    "BAZAAR12": {
+      "source": "Bazaar",
+      "threshold_paise": 200000,
+      "percent": 12,
+      "cap_paise": 160000
+    }
   }
 }

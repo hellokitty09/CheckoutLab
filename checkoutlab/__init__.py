@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from .vouchers import best_basket, best_voucher, voucher_options
+
 
 def load_catalog():
     return json.loads(Path(__file__).with_name("catalog.json").read_text())
@@ -35,7 +37,8 @@ def price(listing, card=None):
                 discount_paise=discount, total_paise=base - discount + listing["shipping_paise"])
 
 
-def compare_offers(catalog, product, card=None, budget_paise=None, matcher="builtin"):
+def compare_offers(catalog, product, card=None, budget_paise=None, matcher="builtin", vouchers=()):
+    options = voucher_options(catalog, vouchers)
     target = catalog["products"][product]
     quotes = []
     rejected = {}
@@ -49,6 +52,10 @@ def compare_offers(catalog, product, card=None, budget_paise=None, matcher="buil
             elif not verify_title(target, row["title"], matcher):
                 reason = "different variant"
             quote = price(row, card)
+            if options:
+                code, saving = best_voucher([dict(source=source, **quote)], options)
+                quote.update(voucher=code, voucher_discount_paise=saving,
+                             total_paise=quote["total_paise"] - saving)
             if not reason and budget_paise is not None and quote["total_paise"] > budget_paise:
                 reason = "over budget"
             if reason:
@@ -59,3 +66,12 @@ def compare_offers(catalog, product, card=None, budget_paise=None, matcher="buil
     best = quotes[0] if quotes else {"listing_id": None, "total_paise": None}
     return dict(product=product, target_title=target, listing_id=best["listing_id"], total_paise=best["total_paise"], currency="INR",
                 quotes=quotes, rejected=rejected)
+
+def compare_basket(catalog, products, card=None, budget_paise=None, matcher="builtin", vouchers=()):
+    """Buy one unit of each requested variant and redeem at most one owned voucher."""
+    if not products or len(products) != len(set(products)):
+        raise ValueError("Select one or more distinct product IDs for a basket.")
+    options = voucher_options(catalog, vouchers)
+    choices = [compare_offers(catalog, product, card=card, matcher=matcher)["quotes"]
+               for product in products]
+    return best_basket(choices, options, budget_paise)

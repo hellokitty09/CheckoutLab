@@ -49,3 +49,21 @@ python3 -m checkoutlab.benchmark --model qwen3:1.7b --reasoning-effort none --ou
 In a separate 12-case evaluation, the verified pricing engine selected the expected listing and price in all 12 cases. A sticker-price baseline using the same structured requests missed all 12. The cases deliberately exercise stock, variant, shipping or payment constraints. [Verified decisions](https://github.com/hellokitty09/CartEval-IN/blob/main/reports/checkoutlab.json) · [Sticker-price decisions](https://github.com/hellokitty09/CartEval-IN/blob/main/reports/sticker.json)
 
 On one local Qwen 3 1.7B run, median response time across the three requests was 4.16 s with a separate discovery step and 1.89 s with the catalogue inline (55% lower). The two paths passed 2/3 and 3/3 cases respectively. Timings include clarification responses as well as successful quotes. [Per-request latency and outcomes](reports/qwen3-latency.json)
+
+## Compare vouchers against a delivered budget
+
+```sh
+python3 -m checkoutlab basket sona nira --budget 2400 --voucher ALL100 --voucher BAZAAR12
+```
+
+Buying both items from Bazaar costs ₹2,549 before discounts and ₹140 to ship. The shop voucher takes ₹305.88 off the items, bringing the delivered basket to **₹2,383.12**. Buying the lowest-priced listing for each item separately misses this combination.
+
+Pass each voucher you own with `--voucher`. The calculator compares all in-stock, exact listing combinations for one unit of each requested variant. It selects at most one voucher per basket. Platform vouchers can span stores. A shop voucher requires every item to come from the named shop. Eligibility uses the merchandise subtotal after card discounts, before shipping, and requires it to **exceed** the threshold. Percentage savings round down to paise and respect the cap. Shipping is charged per listing. The budget includes shipping and accepts an exact boundary match.
+
+The same voucher flags work with `compare` and `ask` for individual products. Run `python3 -m checkoutlab catalog` to inspect the fixture rules. The threshold, store scope and fixed or capped-percentage cases draw on ShoppingBench’s voucher tasks. The pricing implementation and fixtures are CheckoutLab’s own. [ShoppingBench reference](https://github.com/yjwjy/ShoppingBench/tree/204dfba767cf849fe33535e42293e8973fb017ea)
+
+## Ollama's original tool-calling example
+
+[examples/ollama_tools.py](examples/ollama_tools.py) is a byte-for-byte copy of Ollama’s arithmetic example. Its upstream MIT notice is in [examples/ollama-LICENSE.txt](examples/ollama-LICENSE.txt). [Pinned upstream file](https://github.com/ollama/ollama-python/blob/93430ada283e8ea069ee157c749fd3985a6cda34/examples/tools.py)
+
+To run that standalone example, start Ollama and make its `llama3.1` model available. Then run `python3 -m pip install ollama` in your virtual environment and `python3 examples/ollama_tools.py` from the repository root.

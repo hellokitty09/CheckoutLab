@@ -12,7 +12,7 @@ def tool(name, description, properties):
         type="object", properties=properties, required=list(properties), additionalProperties=False)))
 
 
-def shop(query, catalog, card, budget, matcher, model, endpoint, discover=False, reasoning_effort=None):
+def shop(query, catalog, card, budget, matcher, model, endpoint, discover=False, reasoning_effort=None, vouchers=()):
     titles = {title: key for key, title in catalog["products"].items()}
     query_words = set(_words(query))
     explicit = {key for title, key in titles.items() if set(_words(title)) <= query_words}
@@ -26,7 +26,7 @@ def shop(query, catalog, card, budget, matcher, model, endpoint, discover=False,
     def selection_messages(products):
         return [
             dict(role="system", content="Choose from this catalogue: " + json.dumps(products)
-                 + " Use compare_offers for the exact requested variant. Card and budget are supplied "
+                 + " Use compare_offers for the exact requested variant. Card, vouchers and budget are supplied "
                  "separately to the pricing tool. If the product is missing or ambiguous, select unclear."),
             dict(role="user", content=query),
         ]
@@ -69,7 +69,7 @@ def shop(query, catalog, card, budget, matcher, model, endpoint, discover=False,
                             catalog["products"][key] for key in sorted(explicit)]}
                         messages.append(dict(role="tool", tool_call_id=call["id"], content=json.dumps(result)))
                         continue
-                    return compare_offers(catalog, product, card, budget, matcher)
+                    return compare_offers(catalog, product, card, budget, matcher, vouchers)
                 except (ValueError, TypeError, KeyError):
                     result = {"error": "Choose one listed product ID."}
             else:
