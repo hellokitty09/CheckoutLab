@@ -57,5 +57,5 @@ def compare_offers(catalog, product, card=None, budget_paise=None, matcher="buil
                 quotes.append(dict(listing_id=row["id"], source=source, title=row["title"], **quote))
     quotes.sort(key=lambda row: (row["total_paise"], row["listing_id"]))
     best = quotes[0] if quotes else {"listing_id": None, "total_paise": None}
-    return dict(listing_id=best["listing_id"], total_paise=best["total_paise"], currency="INR",
+    return dict(product=product, target_title=target, listing_id=best["listing_id"], total_paise=best["total_paise"], currency="INR",
                 quotes=quotes, rejected=rejected)

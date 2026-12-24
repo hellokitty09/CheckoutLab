@@ -1,0 +1,157 @@
+{
+  "model": "qwen3:1.7b",
+  "reasoning_effort": "none",
+  "summary": {
+    "discovery": {
+      "median_s": 4.162227332999464,
+      "passed": 2,
+      "tasks": 3
+    },
+    "inline": {
+      "median_s": 1.8889575829962268,
+      "passed": 3,
+      "tasks": 3
+    }
+  },
+  "results": [
+    {
+      "query": "Find Orbit One 128GB in blue",
+      "mode": "discovery",
+      "latency_s": 6.100409499995294,
+      "correct": true,
+      "result": {
+        "product": "orbit-blue",
+        "target_title": "Orbit One 128GB Blue",
+        "listing_id": "B1",
+        "total_paise": 1479900,
+        "currency": "INR",
+        "quotes": [
+          {
+            "listing_id": "B1",
+            "source": "Bazaar",
+            "title": "Orbit One Blue 128 GB",
+            "base_paise": 1599900,
+            "shipping_paise": 0,
+            "discount_paise": 120000,
+            "total_paise": 1479900
+          }
+        ],
+        "rejected": {
+          "M1": "over budget",
+          "D1": "out of stock"
+        }
+      }
+    },
+    {
+      "query": "Find Orbit One 128GB in blue",
+      "mode": "inline",
+      "latency_s": 1.8889575829962268,
+      "correct": true,
+      "result": {
+        "product": "orbit-blue",
+        "target_title": "Orbit One 128GB Blue",
+        "listing_id": "B1",
+        "total_paise": 1479900,
+        "currency": "INR",
+        "quotes": [
+          {
+            "listing_id": "B1",
+            "source": "Bazaar",
+            "title": "Orbit One Blue 128 GB",
+            "base_paise": 1599900,
+            "shipping_paise": 0,
+            "discount_paise": 120000,
+            "total_paise": 1479900
+          }
+        ],
+        "rejected": {
+          "M1": "over budget",
+          "D1": "out of stock"
+        }
+      }
+    },
+    {
+      "query": "Compare offers for the black Sona Beat 2 headphones",
+      "mode": "inline",
+      "latency_s": 2.1475197920080973,
+      "correct": true,
+      "result": {
+        "product": "sona",
+        "target_title": "Sona Beat 2 Black",
+        "listing_id": "M3",
+        "total_paise": 179910,
+        "currency": "INR",
+        "quotes": [
+          {
+            "listing_id": "M3",
+            "source": "Market",
+            "title": "Sona Beat 2 Black",
+            "base_paise": 199900,
+            "shipping_paise": 0,
+            "discount_paise": 19990,
+            "total_paise": 179910
+          }
+        ],
+        "rejected": {
+          "B3": "over budget",
+          "D2": "different variant"
+        }
+      }
+    },
+    {
+      "query": "Compare offers for the black Sona Beat 2 headphones",
+      "mode": "discovery",
+      "latency_s": 4.162227332999464,
+      "correct": false,
+      "result": {
+        "status": "clarification_required",
+        "message": "Please specify one exact catalogue variant.",
+        "products": {
+          "orbit-blue": "Orbit One 128GB Blue",
+          "orbit-black": "Orbit One 128GB Black",
+          "orbit-256": "Orbit One 256GB Blue",
+          "sona": "Sona Beat 2 Black",
+          "nira": "Nira Travel 500ml Green"
+        }
+      }
+    },
+    {
+      "query": "Find Nira Travel 500ml Green",
+      "mode": "discovery",
+      "latency_s": 3.805506125005195,
+      "correct": true,
+      "result": {
+        "product": "nira",
+        "target_title": "Nira Travel 500ml Green",
+        "listing_id": null,
+        "total_paise": null,
+        "currency": "INR",
+        "quotes": [],
+        "rejected": {
+          "B4": "over budget",
+          "M4": "out of stock",
+          "D3": "over budget"
+        }
+      }
+    },
+    {
+      "query": "Find Nira Travel 500ml Green",
+      "mode": "inline",
+      "latency_s": 1.8547961250005756,
+      "correct": true,
+      "result": {
+        "product": "nira",
+        "target_title": "Nira Travel 500ml Green",
+        "listing_id": null,
+        "total_paise": null,
+        "currency": "INR",
+        "quotes": [],
+        "rejected": {
+          "B4": "over budget",
+          "M4": "out of stock",
+          "D3": "over budget"
+        }
+      }
+    }
+  ]
+}

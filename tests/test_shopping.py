@@ -37,3 +37,11 @@ class ShopTests(unittest.TestCase):
                              "builtin", "example", "http://localhost", discover)
             self.assertEqual(quote["total_paise"], 1479900)
             self.assertEqual(endpoint.call_count, 2 if discover else 1)
+
+    def test_wrong_model_selection_cannot_override_explicit_variant(self):
+        responses = [call("compare_offers", product="orbit-black"),
+                     call("compare_offers", product="Sona Beat 2 Black")]
+        with patch("urllib.request.urlopen", side_effect=responses):
+            quote = shop("Compare Sona Beat 2 Black", load_catalog(), "Lotus", 180000,
+                         "builtin", "example", "http://localhost")
+        self.assertEqual((quote["target_title"], quote["listing_id"]), ("Sona Beat 2 Black", "M3"))
