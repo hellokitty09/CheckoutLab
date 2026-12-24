@@ -1,0 +1,155 @@
+{
+  "currency": "INR",
+  "products": {
+    "orbit-blue": "Orbit One 128GB Blue",
+    "orbit-black": "Orbit One 128GB Black",
+    "orbit-256": "Orbit One 256GB Blue",
+    "sona": "Sona Beat 2 Black",
+    "nira": "Nira Travel 500ml Green"
+  },
+  "sources": {
+    "Bazaar": [
+      {
+        "id": "B1",
+        "product": "orbit-blue",
+        "title": "Orbit One Blue 128 GB",
+        "price_paise": 1599900,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": {
+          "card": "Saffron",
+          "percent": 10,
+          "cap_paise": 120000,
+          "minimum_paise": 1500000
+        }
+      },
+      {
+        "id": "B2",
+        "product": "orbit-256",
+        "title": "Orbit One 256GB Blue",
+        "price_paise": 1850000,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": null
+      },
+      {
+        "id": "B3",
+        "product": "sona",
+        "title": "Sona Beat 2 Midnight Black",
+        "price_paise": 189900,
+        "shipping_paise": 8000,
+        "in_stock": true,
+        "offer": null
+      },
+      {
+        "id": "B4",
+        "product": "nira",
+        "title": "Nira Travel Green 500 ml",
+        "price_paise": 65000,
+        "shipping_paise": 6000,
+        "in_stock": true,
+        "offer": null
+      },
+      {
+        "id": "B5",
+        "product": "orbit-black",
+        "title": "Orbit One Black 128GB",
+        "price_paise": 1500000,
+        "shipping_paise": 0,
+        "in_stock": false,
+        "offer": null
+      }
+    ],
+    "Market": [
+      {
+        "id": "M1",
+        "product": "orbit-blue",
+        "title": "Orbit One 128GB Navy Blue",
+        "price_paise": 1539900,
+        "shipping_paise": 4900,
+        "in_stock": true,
+        "offer": null
+      },
+      {
+        "id": "M2",
+        "product": "orbit-black",
+        "title": "Orbit One Black 128 GB",
+        "price_paise": 1520000,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": {
+          "card": "Lotus",
+          "percent": 5,
+          "cap_paise": 80000,
+          "minimum_paise": 1500000
+        }
+      },
+      {
+        "id": "M3",
+        "product": "sona",
+        "title": "Sona Beat 2 Black",
+        "price_paise": 199900,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": {
+          "card": "Lotus",
+          "percent": 10,
+          "cap_paise": 25000,
+          "minimum_paise": 150000
+        }
+      },
+      {
+        "id": "M4",
+        "product": "nira",
+        "title": "Nira Travel 500ml Green",
+        "price_paise": 62000,
+        "shipping_paise": 0,
+        "in_stock": false,
+        "offer": null
+      }
+    ],
+    "Direct": [
+      {
+        "id": "D1",
+        "product": "orbit-blue",
+        "title": "Orbit One 128GB Blue",
+        "price_paise": 1399900,
+        "shipping_paise": 0,
+        "in_stock": false,
+        "offer": null
+      },
+      {
+        "id": "D2",
+        "product": "sona",
+        "title": "Sona Beat 3 Black",
+        "price_paise": 179900,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": null
+      },
+      {
+        "id": "D3",
+        "product": "nira",
+        "title": "Nira Travel 500ml Green",
+        "price_paise": 69500,
+        "shipping_paise": 0,
+        "in_stock": true,
+        "offer": {
+          "card": "Saffron",
+          "percent": 20,
+          "cap_paise": 20000,
+          "minimum_paise": 70000
+        }
+      },
+      {
+        "id": "D4",
+        "product": "orbit-256",
+        "title": "Orbit One 256GB Blue",
+        "price_paise": 1820000,
+        "shipping_paise": 9900,
+        "in_stock": true,
+        "offer": null
+      }
+    ]
+  }
+}
